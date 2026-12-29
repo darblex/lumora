@@ -98,6 +98,7 @@ a{color:inherit}
 
 /* ---------- hero ---------- */
 .hero{background:radial-gradient(900px 520px at 82% 12%,var(--hero-glow-a),transparent 62%),radial-gradient(700px 460px at 8% 96%,var(--hero-glow-b),transparent 64%),var(--ink);color:var(--cream);padding:64px 0 96px;position:relative;overflow:clip}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:96px;background:linear-gradient(180deg,transparent,var(--ink));pointer-events:none;z-index:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .hero h1{font-weight:900;font-size:clamp(38px,4.3vw,60px);line-height:1.08;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--glow)}
@@ -105,6 +106,7 @@ a{color:inherit}
 .price-row{display:flex;align-items:baseline;gap:14px;margin-top:28px;flex-wrap:wrap}
 .price-now{font-family:var(--font-display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
 .price-was{font-size:20px;color:var(--muted);text-decoration:line-through}
+.price-was .num{text-decoration:line-through}
 .hero .price-was{color:var(--muted-dark)}
 .price-note{font-size:14px;color:var(--glow);font-weight:600}
 .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
