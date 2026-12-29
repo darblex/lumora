@@ -1,0 +1,244 @@
+(function () {
+  var C = window.LUMORA || {};
+  document.documentElement.classList.add('js');
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- seven light modes explorer ---------- */
+  var stage = document.querySelector('.orb-stage');
+  var orb = document.getElementById('orb');
+  if (orb && stage) {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+    function selectMode(btn) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      stage.style.setProperty('--orb-color', btn.dataset.color);
+      stage.style.setProperty('--orb-edge', btn.dataset.edge);
+      stage.style.setProperty('--orb-glow', btn.dataset.glow);
+      var cap = document.getElementById('orb-caption');
+      var spans = btn.querySelectorAll('span');
+      var label = spans.length ? spans[spans.length - 1] : null;
+      if (cap && label) cap.textContent = label.textContent;
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () { selectMode(btn); });
+    });
+    var initial = buttons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || buttons[0];
+    if (initial) selectMode(initial);
+  }
+
+  /* ---------- footer contact (config driven) ---------- */
+  document.querySelectorAll('[data-contact]').forEach(function (el) {
+    var kind = el.getAttribute('data-contact');
+    if (kind === 'whatsapp' && C.whatsapp) {
+      el.href = 'https://wa.me/' + String(C.whatsapp).replace(/\D/g, '');
+      el.textContent = 'וואטסאפ';
+      el.hidden = false;
+    } else if (kind === 'email' && C.email) {
+      el.href = 'mailto:' + C.email;
+      el.textContent = C.email;
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  });
+
+  /* ---------- order page ---------- */
+  var form = document.getElementById('order-form');
+  if (!form) return;
+
+  var plans = C.plans || {};
+  var money = function (n) { return '₪' + Number(n).toLocaleString('en-US'); };
+  var params = new URLSearchParams(location.search);
+  var wanted = params.get('plan');
+  if (wanted && plans[wanted]) {
+    var radio = form.querySelector('input[name="plan"][value="' + wanted + '"]');
+    if (radio) radio.checked = true;
+  }
+
+  var sumPlan = document.getElementById('sum-plan');
+  var sumUnits = document.getElementById('sum-units');
+  var sumShip = document.getElementById('sum-ship');
+  var sumTotal = document.getElementById('sum-total');
+
+  function currentPlanKey() {
+    var checked = form.querySelector('input[name="plan"]:checked');
+    return checked ? checked.value : 'single';
+  }
+
+  function renderSummary() {
+    var plan = plans[currentPlanKey()] || plans.single;
+    if (!plan) return;
+    if (sumPlan) sumPlan.textContent = plan.name;
+    if (sumUnits) sumUnits.textContent = String(plan.units);
+    if (sumShip) sumShip.textContent = C.shipping ? money(C.shipping) : (C.shippingLabel || '');
+    if (sumTotal) sumTotal.textContent = money(plan.price + (C.shipping || 0));
+  }
+
+  form.querySelectorAll('input[name="plan"]').forEach(function (r) {
+    r.addEventListener('change', renderSummary);
+  });
+  renderSummary();
+
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+
+  function validPhone(v) {
+    var d = digits(v);
+    if (/^0\d{8,9}$/.test(d)) return true;
+    if (/^972\d{8,9}$/.test(d)) return true;
+    return false;
+  }
+
+  function setError(name, msg) {
+    var wrap = form.querySelector('[data-field="' + name + '"]');
+    if (!wrap) return;
+    wrap.classList.toggle('invalid', !!msg);
+    var err = wrap.querySelector('.err');
+    if (err) err.textContent = msg || '';
+    var input = wrap.querySelector('input,textarea');
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  function validate() {
+    var ok = true;
+    var get = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+
+    if (get('fullname').length < 2) { setError('fullname', 'נא להזין שם מלא'); ok = false; } else setError('fullname', '');
+
+    if (!validPhone(get('phone'))) { setError('phone', 'נא להזין מספר טלפון ישראלי תקין'); ok = false; } else setError('phone', '');
+
+    var email = get('email');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'כתובת הדוא״ל אינה תקינה'); ok = false; } else setError('email', '');
+
+    if (get('city').length < 2) { setError('city', 'נא להזין עיר או יישוב'); ok = false; } else setError('city', '');
+
+    if (get('street').length < 3) { setError('street', 'נא להזין רחוב ומספר בית'); ok = false; } else setError('street', '');
+
+    if (get('zip') && !/^\d{5,7}$/.test(digits(get('zip')))) { setError('zip', 'מיקוד צריך להכיל 5 עד 7 ספרות'); ok = false; } else setError('zip', '');
+
+    var consent = form.elements['consent'];
+    if (consent && !consent.checked) { setError('consent', 'צריך לאשר את התקנון כדי להשלים הזמנה'); ok = false; } else setError('consent', '');
+
+    if (!ok) {
+      var firstBad = form.querySelector('.invalid input, .invalid textarea');
+      if (firstBad) firstBad.focus();
+    }
+    return ok;
+  }
+
+  function orderNumber() {
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    var rand = String(Math.floor(1000 + Math.random() * 9000));
+    return 'LM-' + stamp + '-' + rand;
+  }
+
+  function buildOrder(key) {
+    var plan = plans[key] || plans.single;
+    var get = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    return {
+      id: orderNumber(),
+      createdAt: new Date().toISOString(),
+      plan: key,
+      planName: plan.name,
+      units: plan.units,
+      price: plan.price,
+      shipping: C.shipping || 0,
+      total: plan.price + (C.shipping || 0),
+      customer: {
+        fullname: get('fullname'),
+        phone: get('phone'),
+        email: get('email'),
+        city: get('city'),
+        street: get('street'),
+        zip: get('zip'),
+        notes: get('notes')
+      }
+    };
+  }
+
+  function saveLocal(order) {
+    try {
+      var key = 'lumora_orders';
+      var list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.push(order);
+      localStorage.setItem(key, JSON.stringify(list.slice(-25)));
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  function showDone(order) {
+    var done = document.getElementById('order-done');
+    var grid = document.getElementById('order-main');
+    if (grid) grid.hidden = true;
+    if (!done) return;
+    done.classList.add('show');
+    var idEl = document.getElementById('done-id');
+    if (idEl) idEl.textContent = order.id;
+    var totalEl = document.getElementById('done-total');
+    if (totalEl) {
+      totalEl.textContent = order.planName + ' · ' + money(order.total);
+      totalEl.dir = 'rtl';
+    }
+    var wa = document.getElementById('done-wa');
+    if (wa) {
+      if (C.whatsapp) {
+        var lines = [
+          'הזמנה חדשה ' + order.id,
+          order.planName + ' — ' + money(order.total),
+          'שם: ' + order.customer.fullname,
+          'טלפון: ' + order.customer.phone,
+          'כתובת: ' + order.customer.street + ', ' + order.customer.city
+        ];
+        wa.href = 'https://wa.me/' + digits(C.whatsapp) + '?text=' + encodeURIComponent(lines.join('\n'));
+        wa.hidden = false;
+      } else {
+        wa.hidden = true;
+      }
+    }
+    if (done.scrollIntoView) done.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var order = buildOrder(currentPlanKey());
+    saveLocal(order);
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'שולח...'; }
+
+    var finish = function () {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'אישור הזמנה'; }
+      showDone(order);
+    };
+
+    if (C.orderEndpoint) {
+      fetch(C.orderEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      }).then(finish).catch(finish);
+      return;
+    }
+
+    if (C.paymentUrl) {
+      var sep = C.paymentUrl.indexOf('?') > -1 ? '&' : '?';
+      var base = C.paymentUrl.replace(/\/$/, '');
+      location.href = base + sep + 'ref=' + encodeURIComponent(order.id);
+      return;
+    }
+
+    setTimeout(finish, 300);
+  });
+})();
