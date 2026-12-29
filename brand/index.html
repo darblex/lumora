@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMORA · נכסי מותג</title>
+<meta name="description" content="התמונות הממותגות של LUMORA: פיד 1:1, סטורי 9:16, תמונת שיתוף ותמונות מוצר עם לוגו.">
+<meta name="theme-color" content="#17121E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--ink:#17121E;--plum:#2A2035;--glow:#F0A868;--glow-hi:#FFC48A;--ember:#E4573D;--cream:#FAF6F1;--cream-2:#F2EAE0;--line:#E7DFD6;--muted:#6F6579;--muted-dark:#C6B9D4;--line-dark:#4A3A5E;
+    --c-red:#E4573D;--c-blue:#3B7BE0;--c-green:#3FB27F;--c-yellow:#E8C24A;--c-purple:#8B5FBF;--c-cyan:#4FC3D9;--c-white:#F2EFE9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:clip;scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Assistant',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  ::selection{background:var(--glow);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1160px;margin-inline:auto;padding-inline:24px}
+  h1,h2,h3{font-family:'Heebo',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+  .latin{font-family:'Jost',sans-serif}
+  .top{background:var(--ink);color:var(--cream);border-bottom:1px solid var(--line-dark)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  .lock{display:flex;align-items:center;gap:11px;text-decoration:none;direction:ltr}
+  .lock svg{width:36px;height:36px}
+  .lock .w{font-family:'Jost',sans-serif;font-weight:600;font-size:19px;letter-spacing:.2em;line-height:1}
+  .lock .t{font-family:'Jost',sans-serif;font-size:8.5px;letter-spacing:.32em;color:var(--glow);margin-top:3px}
+  .back{color:var(--muted-dark);text-decoration:none;font-size:15px}
+  .back:hover{color:var(--glow)}
+
+  .intro{background:radial-gradient(720px 380px at 84% 0%,rgba(240,168,104,.26),transparent 62%),radial-gradient(620px 360px at 6% 100%,rgba(228,87,61,.2),transparent 64%),var(--ink);color:var(--cream);padding:38px 0 42px}
+  .intro h1{font-size:clamp(34px,4.6vw,56px);font-weight:900}
+  .intro p{margin-top:14px;color:var(--muted-dark);max-width:640px;font-size:19px}
+  .intro .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted-dark)}
+  .intro .meta b{display:block;color:var(--cream);font-family:'Heebo',sans-serif;font-size:16px;font-weight:700}
+
+  .sec{padding:40px 0 56px;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:none}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .sec-head h2{font-size:clamp(24px,3vw,32px)}
+  .sec-head span{font-family:'Jost',sans-serif;color:var(--ember);font-weight:600;font-size:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .shot{background:linear-gradient(160deg,#22202a,#141019);display:flex;align-items:center;justify-content:center;padding:16px;min-height:220px}
+  .shot img{max-height:230px;width:auto;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .shot.tall img{max-height:330px}
+  .shot.square img{max-height:220px;width:100%;object-fit:contain}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .body h3{font-size:20px}
+  .body .dim{font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .body p{font-size:15px;color:var(--muted)}
+  .dl{display:flex;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+  .dl a{display:inline-flex;align-items:center;min-height:42px;padding:8px 18px;border-radius:999px;text-decoration:none;font-family:'Heebo',sans-serif;font-weight:700;font-size:15px;background:var(--ink);color:var(--cream)}
+  .dl a:hover{background:var(--plum)}
+  .dl a.alt{background:var(--cream-2);color:var(--ink);border:1px solid var(--line)}
+  .dl a.alt:hover{background:#fff}
+
+  .logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .logo-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:14px}
+  .logo-card.dark{background:var(--ink);border-color:var(--line-dark);color:var(--cream)}
+  .logo-card svg{height:64px;width:auto}
+  .logo-card .lbl{font-size:14px;color:var(--muted)}
+  .logo-card.dark .lbl{color:var(--muted-dark)}
+  .logo-card a{font-family:'Heebo',sans-serif;font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start}
+
+  .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .sw div{border-radius:14px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(0,0,0,.06)}
+  .sw b{font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.06em}
+  .sw span{font-family:'Jost',sans-serif;font-size:11px;opacity:.85}
+
+  .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .spec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .spec h3{font-size:17px;margin-bottom:6px}
+  .spec p{font-size:15px;color:var(--muted)}
+  .spec code{font-family:'Jost',monospace;font-size:13px;background:var(--cream-2);border-radius:6px;padding:2px 6px;direction:ltr;display:inline-block}
+  footer.f{background:var(--ink);color:var(--muted-dark);padding:30px 0;font-size:14px}
+  footer.f .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.f a{color:var(--glow);text-decoration:none}
+  @media (max-width:900px){.grid,.logos,.specs{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:520px){.wrap{padding-inline:18px}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="lock" href="../index.html" aria-label="LUMORA">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><radialGradient id="g1" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/></radialGradient></defs>
+        <circle cx="52" cy="64" r="25" fill="url(#g1)"/>
+        <path d="M56.3 27.8 A37 37 0 0 1 88.9 66.6" fill="none" stroke="#F0A868" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M41.6 16.9 A49 49 0 0 1 100.9 67.4" fill="none" stroke="#E4573D" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span><span class="w">LUMORA</span><span class="t">BRAND VISUALS</span></span>
+    </a>
+    <a class="back" href="../index.html">לחזרה לחנות</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>התמונות הממותגות של LUMORA</h1>
+    <p>כל הנכסים הוויזואליים במקום אחד: פוסט פיד, סטורי, תמונת שיתוף, ותמונות המוצר עם הלוגו שלנו. הכל מוכן להורדה ולפרסום.</p>
+    <div class="meta">
+      <div><b>4 פורמטים</b>מוכנים לשימוש</div>
+      <div><b dir="ltr">1080×1080</b>פיד</div>
+      <div><b dir="ltr">1080×1920</b>סטורי</div>
+      <div><b dir="ltr">1200×630</b>שיתוף</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="visuals">
+    <div class="sec-head"><span>01</span><h2>ויזואלים מוכנים</h2></div>
+    <div class="grid">
+      <article class="card">
+        <div class="shot square"><img src="img/feed-1080.png" alt="פוסט פיד ממותג של LUMORA Glow Mask" loading="lazy"></div>
+        <div class="body">
+          <h3>פוסט פיד</h3>
+          <span class="dim" dir="ltr">1080 × 1080 · PNG / JPG</span>
+          <div class="dl"><a href="img/feed-1080.png" download>הורדת PNG</a><a class="alt" href="img/feed-1080.jpg" download>JPG</a></div>
+          <p>לוגו, כותרת, מוצר, מחיר וכפתור הזמנה. מתאים לאינסטגרם ולפייסבוק.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot tall"><img src="img/story-1080x1920.png" alt="סטורי ממותג של LUMORA Glow Mask" loading="lazy"></div>
+        <div class="body">
+          <h3>סטורי</h3>
+          <span class="dim" dir="ltr">1080 × 1920 · PNG / JPG</span>
+          <div class="dl"><a href="img/story-1080x1920.png" download>הורדת PNG</a><a class="alt" href="img/story-1080x1920.jpg" download>JPG</a></div>
+          <p>עם אזורי בטיחות לממשק הסטורי, כפתור הזמנה ונקודות הצבע של שבעת המצבים.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/og-1200x630.png" alt="תמונת שיתוף ממותגת של LUMORA" loading="lazy"></div>
+        <div class="body">
+          <h3>תמונת שיתוף</h3>
+          <span class="dim" dir="ltr">1200 × 630 · PNG</span>
+          <div class="dl"><a href="img/og-1200x630.png" download>הורדת PNG</a></div>
+          <p>לתצוגה מקדימה בלינק, בוואטסאפ וברשתות. גם התמונה שמוגדרת כ-og:image באתר.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot square"><img src="../assets/img/hero-mask.jpg" alt="תמונת מוצר ממותגת עם לוגו LUMORA" loading="lazy"></div>
+        <div class="body">
+          <h3>תמונת מוצר ממותגת</h3>
+          <span class="dim" dir="ltr">1000 × 1000 · JPG</span>
+          <div class="dl"><a href="../assets/img/hero-mask.jpg" download>זוהר אדום</a><a class="alt" href="../assets/img/mask-front.jpg" download>חזיתי</a><a class="alt" href="../assets/img/mask-colors.jpg" download>צבעים</a></div>
+          <p>התמונות באתר נושאות את הלוגו בפינה. שלוש גרסאות: זוהר אדום, מבט חזיתי ומצב צבעים.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="logo">
+    <div class="sec-head"><span>02</span><h2>לוגו</h2></div>
+    <div class="logos">
+      <div class="logo-card dark">
+        <svg viewBox="0 0 120 120" aria-label="LUMORA mark">
+          <defs><radialGradient id="g2" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/></radialGradient></defs>
+          <circle cx="52" cy="64" r="25" fill="url(#g2)"/>
+          <path d="M56.3 27.8 A37 37 0 0 1 88.9 66.6" fill="none" stroke="#F0A868" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M41.6 16.9 A49 49 0 0 1 100.9 67.4" fill="none" stroke="#E4573D" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="18" cy="92" r="4.5" fill="#E4573D" opacity=".9"/>
+        </svg>
+        <span class="lbl">סמל<br>על רקע כהה</span>
+        <a href="svg/favicon.svg" download>הורדת SVG</a>
+      </div>
+      <div class="logo-card">
+        <svg viewBox="0 0 560 140" aria-label="LUMORA lockup">
+          <defs><radialGradient id="g3" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/></radialGradient></defs>
+          <circle cx="62" cy="72" r="25" fill="url(#g3)"/>
+          <path d="M66.3 35.8 A37 37 0 0 1 98.9 74.6" fill="none" stroke="#F0A868" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M51.6 24.9 A49 49 0 0 1 110.9 75.4" fill="none" stroke="#E4573D" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <text x="150" y="90" font-family="Jost, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="14" fill="#17121E">LUMORA</text>
+          <text x="152" y="122" font-family="Jost, Arial, sans-serif" font-size="16" letter-spacing="5.6" fill="#6F6579">SKIN LIGHT THERAPY</text>
+        </svg>
+        <span class="lbl">לוגו מלא על רקע בהיר<br>שטח נשימה 25% מגובה הסמל</span>
+        <a href="svg/lumora-lockup.svg" download>הורדת SVG</a>
+      </div>
+      <div class="logo-card">
+        <svg viewBox="0 0 120 120" aria-label="LUMORA mark light">
+          <defs><radialGradient id="g4" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/></radialGradient></defs>
+          <rect width="120" height="120" rx="26" fill="#17121E"/>
+          <circle cx="52" cy="66" r="21" fill="url(#g4)"/>
+          <path d="M56 39 A30 30 0 0 1 82.5 70.5" fill="none" stroke="#F0A868" stroke-width="5" stroke-linecap="round"/>
+          <path d="M44.5 31 A40 40 0 0 1 92 70" fill="none" stroke="#E4573D" stroke-width="3.6" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="90" r="4" fill="#E4573D"/>
+        </svg>
+        <span class="lbl">אייקון<br>לפרופיל ולרשתות</span>
+        <a href="svg/favicon.svg" download>הורדת SVG</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="colors">
+    <div class="sec-head"><span>03</span><h2>צבעי המותג</h2></div>
+    <div class="sw">
+      <div style="background:#17121E;color:#FAF6F1"><b>INK</b><span>#17121E</span></div>
+      <div style="background:#2A2035;color:#FAF6F1"><b>PLUM</b><span>#2A2035</span></div>
+      <div style="background:#F0A868;color:#17121E"><b>GLOW</b><span>#F0A868</span></div>
+      <div style="background:#E4573D;color:#FAF6F1"><b>EMBER</b><span>#E4573D</span></div>
+      <div style="background:#FAF6F1;color:#17121E;border-color:#E7DFD6"><b>CREAM</b><span>#FAF6F1</span></div>
+      <div style="background:#6F6579;color:#FAF6F1"><b>MUTED</b><span>#6F6579</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs">
+    <div class="sec-head"><span>04</span><h2>איך זה בנוי</h2></div>
+    <div class="specs">
+      <div class="spec"><h3>טיפוגרפיה</h3><p>כותרות: Heebo 900. גוף: Assistant. לוגו ומספרים: Jost 600. אין letter-spacing בעברית.</p></div>
+      <div class="spec"><h3>מיקום הלוגו</h3><p>בתמונות מוצר הלוגו יושב בפינה השמאלית התחתונה, לא נוגע במוצר, בגובה 3% מרוחב התמונה.</p></div>
+      <div class="spec"><h3>לייצור מחדש</h3><p>התבניות ב-<a href="studio.html" style="color:var(--ink);font-weight:700">studio.html</a>. כל פריים: <code>?f=feed</code>, <code>?f=story</code>, <code>?f=og</code>, <code>?f=prod-hero</code>. צילום בגודל הפריים.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="f">
+  <div class="wrap">
+    <span>© 2026 LUMORA · נכסי מותג</span>
+    <span><a href="../index.html">לחנות</a> · <a href="studio.html">Studio</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

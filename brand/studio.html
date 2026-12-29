@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMORA · Visual Studio</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --ink:#17121E; --plum:#2A2035; --glow:#F0A868; --glow-hi:#FFC48A; --ember:#E4573D;
+    --cream:#FAF6F1; --muted:#C6B9D4; --muted-2:#8E8499;
+    --c-red:#E4573D; --c-blue:#3B7BE0; --c-green:#3FB27F; --c-yellow:#E8C24A;
+    --c-purple:#8B5FBF; --c-cyan:#4FC3D9; --c-white:#F2EFE9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0c0a10}
+  body{font-family:'Assistant',system-ui,sans-serif;color:var(--cream)}
+  .frame{position:relative;overflow:hidden;display:none;isolation:isolate;background:var(--ink)}
+  .frame.on{display:block}
+  .frame img{display:block}
+
+  /* shared brand pieces */
+  .lock{display:flex;align-items:center;gap:14px;direction:ltr}
+  .lock .mark{width:58px;height:58px;flex:none}
+  .lock .word{font-family:'Jost',sans-serif;font-weight:600;font-size:31px;letter-spacing:.2em;line-height:1;color:var(--cream)}
+  .lock .tag{font-family:'Jost',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.34em;color:var(--glow);margin-top:6px}
+  .glow-a{position:absolute;inset:0;z-index:-1;background:radial-gradient(760px 520px at 84% 8%,rgba(240,168,104,.34),transparent 62%),radial-gradient(700px 520px at 6% 100%,rgba(228,87,61,.26),transparent 64%),var(--ink)}
+  .dots{display:inline-flex;gap:5px}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .d1{background:var(--c-red)}.d2{background:var(--c-blue)}.d3{background:var(--c-green)}.d4{background:var(--c-yellow)}
+  .d5{background:var(--c-purple)}.d6{background:var(--c-cyan)}.d7{background:var(--c-white)}
+
+  /* ---------- 1:1 FEED ---------- */
+  #f-feed{width:1080px;height:1080px}
+  .feed-inner{position:absolute;inset:0;padding:60px 64px 54px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .feed-top{display:flex;align-items:center;justify-content:space-between}
+  .feed-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(240,168,104,.45);background:rgba(240,168,104,.12);border-radius:999px;padding:10px 20px;font-family:'Heebo',sans-serif;font-weight:700;font-size:18px;color:var(--glow)}
+  .feed-body{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:40px;align-items:center}
+  .feed-copy h2{font-family:'Heebo',sans-serif;font-weight:900;font-size:78px;line-height:1.04;letter-spacing:-.02em}
+  .feed-copy h2 em{font-style:normal;color:var(--glow)}
+  .feed-copy p{margin-top:22px;font-size:27px;color:var(--muted);max-width:450px;line-height:1.4}
+  .feed-price{display:flex;align-items:baseline;gap:14px;margin-top:30px;direction:ltr;justify-content:flex-end}
+  .feed-foot{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .cta{display:inline-flex;align-items:center;background:var(--glow);color:var(--ink);border-radius:999px;padding:18px 40px;font-family:'Heebo',sans-serif;font-weight:800;font-size:27px;line-height:1}
+  .fine{font-size:19px;color:#C6BACE}
+  .feed-price b{font-family:'Heebo',sans-serif;font-weight:900;font-size:52px;line-height:1}
+  .feed-price span{font-size:19px;color:var(--glow);font-weight:600}
+  .feed-shot{position:relative}
+  .feed-shot::before{content:"";position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(240,168,104,.42),transparent 72%);filter:blur(26px);z-index:-1}
+  .feed-shot .card{background:#fff;border-radius:36px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .feed-shot img{width:430px;height:430px;object-fit:cover}
+  .feed-shot .card{box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 1px rgba(23,18,30,.06)}
+
+  /* ---------- 9:16 STORY ---------- */
+  #f-story{width:1080px;height:1920px}
+  .story-inner{position:absolute;inset:0;padding:220px 72px 330px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+  .story-mid h2{font-family:'Heebo',sans-serif;font-weight:900;font-size:100px;line-height:1.03;letter-spacing:-.02em}
+  .story-mid h2 em{font-style:normal;color:var(--glow)}
+  .story-mid p{margin:24px auto 0;font-size:31px;color:#DDD3E7;max-width:780px;line-height:1.42}
+  .story-shot{position:relative;margin:56px auto 0;width:640px}
+  .story-shot::before{content:"";position:absolute;inset:-12%;background:radial-gradient(closest-side,rgba(240,168,104,.4),transparent 72%);filter:blur(34px);z-index:-1}
+  .story-shot .card{background:#fff;border-radius:46px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.55),inset 0 0 0 1px rgba(23,18,30,.06)}
+  .story-shot img{width:640px;height:640px;object-fit:cover}
+  .story-bottom{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .story-cta{display:inline-flex;align-items:center;gap:18px;background:var(--glow);color:var(--ink);border-radius:999px;padding:24px 46px;font-family:'Heebo',sans-serif;font-weight:800;font-size:34px;box-shadow:0 18px 44px rgba(240,168,104,.25)}
+  .story-cta b{font-weight:900;font-size:36px;border-inline-start:1px solid rgba(23,18,30,.25);padding-inline-start:18px}
+  .story-meta{font-size:22px;color:#C0B4CE;letter-spacing:.01em}
+  .story-dots{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+  .story-dots i{width:14px;height:14px;border-radius:50%;display:block}
+
+  /* ---------- OG 1200x630 ---------- */
+  #f-og{width:1200px;height:630px}
+  .og-inner{position:absolute;inset:0;padding:52px 58px;display:flex;flex-direction:column;justify-content:space-between}
+  .og-body{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:36px;align-items:center}
+  .og-copy h2{font-family:'Heebo',sans-serif;font-weight:900;font-size:56px;line-height:1.06;letter-spacing:-.02em}
+  .og-copy h2 em{font-style:normal;color:var(--glow)}
+  .og-copy p{margin-top:14px;font-size:21px;color:var(--muted);line-height:1.45;max-width:540px}
+  .og-chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .og-chips span{border:1px solid rgba(240,168,104,.4);background:rgba(240,168,104,.12);color:var(--glow);border-radius:999px;padding:8px 18px;font-size:17px;font-weight:600}
+  .og-shot{position:relative}
+  .og-shot::before{content:"";position:absolute;inset:-16%;background:radial-gradient(closest-side,rgba(240,168,104,.4),transparent 72%);filter:blur(24px);z-index:-1}
+  .og-shot .card{background:#fff;border-radius:30px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .og-shot img{width:372px;height:372px;object-fit:cover}
+  .og-foot{display:flex;align-items:center;justify-content:space-between;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.12em;color:#A99FB4}
+
+  /* ---------- 1:1 PRODUCT WATERMARK ---------- */
+  .prod{width:1000px;height:1000px;background:#fff}
+  .prod > img{width:1000px;height:1000px;object-fit:cover}
+  .wm{position:absolute;left:46px;bottom:40px;display:flex;align-items:center;gap:11px;direction:ltr;color:var(--ink)}
+  .wm svg{width:30px;height:30px;flex:none}
+  .wm .w{font-family:'Jost',sans-serif;font-weight:600;font-size:23px;letter-spacing:.2em;line-height:1;color:#17121E}
+  .wm .t{font-family:'Jost',sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.32em;color:#6F6579;margin-top:4px}
+
+  /* preview mode when no export param */
+  body.preview .frame.on{margin:24px auto}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="orb" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/>
+    </radialGradient>
+    <symbol id="lm-mark" viewBox="0 0 120 120">
+      <circle cx="52" cy="64" r="25" fill="url(#orb)"/>
+      <path d="M56.3 27.8 A37 37 0 0 1 88.9 66.6" fill="none" stroke="#F0A868" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M41.6 16.9 A49 49 0 0 1 100.9 67.4" fill="none" stroke="#E4573D" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <circle cx="18" cy="92" r="4.5" fill="#E4573D" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1:1 FEED -->
+<section class="frame" id="f-feed">
+  <div class="glow-a"></div>
+  <div class="feed-inner">
+    <div class="feed-top">
+      <div class="lock">
+        <svg class="mark"><use href="#lm-mark"/></svg>
+        <div><div class="word">LUMORA</div><div class="tag">SKIN LIGHT THERAPY</div></div>
+      </div>
+      <span class="feed-pill"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i><i class="d7"></i></span>7 צבעי אור</span>
+    </div>
+    <div class="feed-body">
+      <div class="feed-copy">
+        <h2>עשר דקות של <em>אור</em>.<br>שגרת טיפוח חדשה.</h2>
+        <p>מסכת LED בשבעה צבעי אור, אלחוטית ונטענת. בבית, בלי תורים.</p>
+        <div class="feed-price"><b>₪249</b><span>משלוח חינם</span></div>
+      </div>
+      <div class="feed-shot"><div class="card"><img src="src/hero.jpg" alt=""></div></div>
+    </div>
+    <div class="feed-foot">
+      <span class="cta">להזמין עכשיו</span>
+      <span class="fine">משלוח חינם · אחריות 12 חודשים · החזרה תוך 14 יום</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9:16 STORY -->
+<section class="frame" id="f-story">
+  <div class="glow-a"></div>
+  <div class="story-inner">
+    <div class="lock">
+      <svg class="mark"><use href="#lm-mark"/></svg>
+      <div><div class="word">LUMORA</div><div class="tag">SKIN LIGHT THERAPY</div></div>
+    </div>
+    <div class="story-mid">
+      <h2>עשר דקות של <em>אור</em>.</h2>
+      <p>שבעה צבעי אור, אלחוטית ונטענת. שגרת טיפוח חדשה, בבית.</p>
+      <div class="story-shot"><div class="card"><img src="src/hero.jpg" alt=""></div></div>
+    </div>
+    <div class="story-bottom">
+      <div class="story-dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i><i class="d7"></i></div>
+      <div class="story-cta">להזמנה בקישור שבביו <b>₪249</b></div>
+      <div class="story-meta">LUMORA Glow Mask · משלוח חינם · אחריות 12 חודשים</div>
+    </div>
+  </div>
+</section>
+
+<!-- OG 1200x630 -->
+<section class="frame" id="f-og">
+  <div class="glow-a"></div>
+  <div class="og-inner">
+    <div class="lock">
+      <svg class="mark" style="width:46px;height:46px"><use href="#lm-mark"/></svg>
+      <div><div class="word" style="font-size:26px">LUMORA</div><div class="tag" style="font-size:8.5px">SKIN LIGHT THERAPY</div></div>
+    </div>
+    <div class="og-body">
+      <div class="og-copy">
+        <h2>עשר דקות של <em>אור</em>.<br>שגרת טיפוח חדשה.</h2>
+        <p>מסכת LED בשבעה צבעי אור, אלחוטית ונטענת.</p>
+        <div class="og-chips"><span>7 צבעי אור</span><span>10 דקות</span><span>אלחוטית USB-C</span><span>₪249</span></div>
+      </div>
+      <div class="og-shot"><div class="card"><img src="src/hero.jpg" alt=""></div></div>
+    </div>
+    <div class="og-foot"><span>LUMORA GLOW MASK</span><span>SKIN LIGHT THERAPY</span></div>
+  </div>
+</section>
+
+<!-- PRODUCT WATERMARKS -->
+<section class="frame prod" id="f-prod-hero">
+  <img src="src/hero.jpg" alt="">
+  <div class="wm"><svg><use href="#lm-mark"/></svg><div><div class="w">LUMORA</div><div class="t">GLOW MASK</div></div></div>
+</section>
+<section class="frame prod" id="f-prod-front">
+  <img src="src/front.jpg" alt="">
+  <div class="wm"><svg><use href="#lm-mark"/></svg><div><div class="w">LUMORA</div><div class="t">GLOW MASK</div></div></div>
+</section>
+<section class="frame prod" id="f-prod-colors">
+  <img src="src/colors.jpg" alt="">
+  <div class="wm"><svg><use href="#lm-mark"/></svg><div><div class="w">LUMORA</div><div class="t">GLOW MASK</div></div></div>
+</section>
+
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('f');
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+    if (q) {
+      document.documentElement.setAttribute('data-export', '1');
+      frames.forEach(function (f) { f.classList.toggle('on', f.id === 'f-' + q); });
+    } else {
+      document.body.classList.add('preview');
+      frames.forEach(function (f) { f.classList.add('on'); });
+    }
+  })();
+</script>
+</body>
+</html>
