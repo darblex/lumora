@@ -2,6 +2,40 @@
   var C = window.LUMORA || {};
   document.documentElement.classList.add('js');
 
+  /* ---------- analytics (optional: set ga4Id / metaPixelId in config.js) ---------- */
+  var GA = C.ga4Id || '';
+  var PIX = C.metaPixelId || '';
+  if (GA) {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA);
+  }
+  if (PIX) {
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIX);
+    window.fbq('track', 'PageView');
+  }
+  function track(name, params) {
+    if (GA && window.gtag) window.gtag('event', name, params || {});
+    if (PIX && window.fbq) {
+      var map = { view_item: 'ViewContent', begin_checkout: 'InitiateCheckout', generate_lead: 'Lead' };
+      window.fbq('track', map[name] || name, params || {});
+    }
+  }
+
+  if (!document.getElementById('order-form')) {
+    track('view_item', { item_name: 'LUMORA Glow Mask', value: 249, currency: 'ILS' });
+  }
+
   /* ---------- reveal on scroll ---------- */
   var reveals = document.querySelectorAll('.reveal');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +151,12 @@
     if (sumUnits) sumUnits.textContent = String(plan.units);
     if (sumShip) sumShip.textContent = C.shipping ? money(C.shipping) : (C.shippingLabel || '');
     if (sumTotal) sumTotal.textContent = money(plan.price + (C.shipping || 0));
-    if (sumSave) sumSave.textContent = plan.compare && plan.compare > plan.price ? money(plan.compare - plan.price) : '';
+    if (sumSave) {
+      var diff = plan.compare && plan.compare > plan.price ? plan.compare - plan.price : 0;
+      sumSave.textContent = diff ? money(diff) : '';
+      var saveRow = sumSave.closest('.sum-row');
+      if (saveRow) saveRow.hidden = !diff;
+    }
   }
 
   var deliveryNote = document.getElementById('delivery-note');
@@ -133,6 +172,7 @@
     r.addEventListener('change', renderSummary);
   });
   renderSummary();
+  track('begin_checkout', { item_name: 'LUMORA Glow Mask', value: (plans.single || {}).price || 249, currency: 'ILS' });
 
   function digits(v) { return String(v || '').replace(/\D/g, ''); }
 
@@ -263,6 +303,7 @@
 
     var finish = function () {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'אישור הזמנה'; }
+      track('generate_lead', { value: order.total, currency: 'ILS' });
       showDone(order);
     };
 

@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#17121E">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/heebo-hebrew-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/styles.css?v=9">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -26,7 +26,9 @@
   "description":"מסכת LED בשבעה צבעי אור, אלחוטית ונטענת, לשגרת טיפוח בבית.",
   "brand":{"@type":"Brand","name":"LUMORA"},
   "image":["https://darblex.github.io/lumora/assets/img/hero-mask.jpg"],
-  "offers":{"@type":"Offer","price":"249","priceCurrency":"ILS","availability":"https://schema.org/InStock","url":"https://darblex.github.io/lumora/order.html"}
+  "offers":{"@type":"Offer","price":"249","priceCurrency":"ILS","availability":"https://schema.org/InStock","url":"https://darblex.github.io/lumora/order.html",
+    "shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"ILS"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IL"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},
+    "hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IL","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail"}}
 }
 </script>
 <script type="application/ld+json">
@@ -35,12 +37,22 @@
   "@type":"FAQPage",
   "mainEntity":[
     {"@type":"Question","name":"כמה זמן נמשך טיפול?","acceptedAnswer":{"@type":"Answer","text":"עשר דקות לסשן. הטיימר הפנימי מכבה את המכשיר אוטומטית בסוף."}},
-    {"@type":"Question","name":"איזה צבע לבחור?","acceptedAnswer":{"@type":"Answer","text":"אדום לשגרת אנטי אייג׳ינג, כחול לעור שמן, ירוק למראה אחיד, צהוב לעור רגיש. אפשר לשלב בין ימים."}},
+    {"@type":"Question","name":"איזה צבע לבחור?","acceptedAnswer":{"@type":"Answer","text":"אדום לשגרת טיפוח, כחול לעור שמן, ירוק למראה אחיד, צהוב לעור רגיש. אפשר לשלב בין ימים."}},
     {"@type":"Question","name":"האם המסכה בטוחה לשימוש?","acceptedAnswer":{"@type":"Answer","text":"המכשיר מסומן CE ומגיע עם מדריך בעברית. משתמשים על עור נקי ויבש לפי ההוראות, ולא על עור פצוע. במקרה של טיפול רפואי או הריון כדאי להתייעץ עם רופא."}},
     {"@type":"Question","name":"כמה מחזיקה הסוללה?","acceptedAnswer":{"@type":"Answer","text":"סוללה מובנית 400mAh נטענת בכבל USB-C. טעינה של כשעה וחצי מספיקה לכמה סשנים."}},
     {"@type":"Question","name":"מה עם משלוח והחזרות?","acceptedAnswer":{"@type":"Answer","text":"משלוח חינם עד הבית בין 3 ל-7 ימי עסקים. החזרה בתוך 14 יום מהקבלה באריזה המקורית."}},
     {"@type":"Question","name":"מה כוללת האחריות?","acceptedAnswer":{"@type":"Answer","text":"שנה של אחריות ליבואן על תקלות חומרה. פגמים שדווחו עוברים תיקון או החלפה בתיאום מראש."}}
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"LUMORA",
+  "url":"https://darblex.github.io/lumora/",
+  "logo":"https://darblex.github.io/lumora/assets/img/favicon.svg",
+  "description":"LUMORA היא חנות ישראלית למסכת LED בשבעה צבעי אור לשגרת טיפוח בבית."
 }
 </script>
 </head>
@@ -82,7 +94,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>עשר דקות של <em>אור</em>.<br>שגרת טיפוח חדשה.</h1>
-        <p class="hero-lede">LUMORA Glow Mask היא מסכת LED בשבעה צבעי אור, אלחוטית ונטענת. טיפול אור מקצועי בבית, בשבריר ממחיר הקליניקה.</p>
+        <p class="hero-lede">LUMORA Glow Mask היא מסכת LED בשבעה צבעי אור, אלחוטית ונטענת. שגרת טיפוח באור, בבית, במחיר נוח.</p>
         <ul class="chips">
           <li>7 צבעי אור</li>
           <li>10 דקות לסשן</li>
@@ -91,7 +103,7 @@
         </ul>
         <div class="price-row">
           <span class="price-now"><bdi class="num">₪249</bdi></span>
-          <span class="price-old"><span class="price-was"><bdi class="num">₪299</bdi></span><span class="price-note">מחיר השקה</span></span>
+          <span class="price-note">כולל משלוח חינם</span>
         </div>
         <div class="hero-ctas">
           <a class="btn btn--primary" href="order.html">להזמין עכשיו</a>
@@ -130,11 +142,11 @@
         <div class="orb-stage reveal" id="orb-stage">
           <div>
             <div class="orb" id="orb" aria-hidden="true"></div>
-            <p class="orb-caption" id="orb-caption">אדום 630nm: שגרת אנטי אייג׳ינג ומראה עור רענן.</p>
+            <p class="orb-caption" id="orb-caption">אדום 630nm: לשגרת טיפוח ולמראה עור רענן.</p>
           </div>
         </div>
         <ul class="mode-list reveal" role="group" aria-label="בחירת צבע אור">
-          <li><button type="button" class="mode-btn" aria-pressed="true" data-color="#E4573D" data-edge="#7A1B12" data-glow="rgba(228,87,61,.45)"><span class="mode-dot d1"></span><span><strong>אדום</strong><span>שגרת אנטי אייג׳ינג ומראה עור רענן.</span></span></button></li>
+          <li><button type="button" class="mode-btn" aria-pressed="true" data-color="#E4573D" data-edge="#7A1B12" data-glow="rgba(228,87,61,.45)"><span class="mode-dot d1"></span><span><strong>אדום</strong><span>לשגרת טיפוח ולמראה עור רענן.</span></span></button></li>
           <li><button type="button" class="mode-btn" aria-pressed="false" data-color="#3B7BE0" data-edge="#14305F" data-glow="rgba(59,123,224,.42)"><span class="mode-dot d2"></span><span><strong>כחול</strong><span>לעור שמן ולעור עם פגמים.</span></span></button></li>
           <li><button type="button" class="mode-btn" aria-pressed="false" data-color="#3FB27F" data-edge="#114A31" data-glow="rgba(63,178,127,.4)"><span class="mode-dot d3"></span><span><strong>ירוק</strong><span>מראה אחיד ורגוע.</span></span></button></li>
           <li><button type="button" class="mode-btn" aria-pressed="false" data-color="#E8C24A" data-edge="#7A5B0C" data-glow="rgba(232,194,74,.4)"><span class="mode-dot d4"></span><span><strong>צהוב</strong><span>לעור רגיש ולאדמומיות.</span></span></button></li>
@@ -276,7 +288,7 @@
       <div class="quiz reveal">
         <h3>מה היית רוצה לשפר ראשון?</h3>
         <div class="quiz-opts" role="group" aria-label="בחירת מטרה">
-          <button type="button" class="quiz-opt" aria-pressed="false" data-dot="var(--c-red)" data-name="אור אדום" data-reason="אור אדום 630nm נבחר לשגרת אנטי אייג׳ינג ולמראה עור רענן."><i style="--dot:var(--c-red)"></i>קמטים וקווים דקים</button>
+          <button type="button" class="quiz-opt" aria-pressed="false" data-dot="var(--c-red)" data-name="אור אדום" data-reason="אור אדום 630nm נבחר לשגרת טיפוח ולמראה עור רענן."><i style="--dot:var(--c-red)"></i>קמטים וקווים דקים</button>
           <button type="button" class="quiz-opt" aria-pressed="false" data-dot="var(--c-blue)" data-name="אור כחול" data-reason="אור כחול 470nm מתאים לעור שמן ולעור עם פגמים."><i style="--dot:var(--c-blue)"></i>פגמים ועור שמן</button>
           <button type="button" class="quiz-opt" aria-pressed="false" data-dot="var(--c-yellow)" data-name="אור צהוב" data-reason="אור צהוב 590nm נעים לעור רגיש ולאדמומיות."><i style="--dot:var(--c-yellow)"></i>אדמומיות ועור רגיש</button>
           <button type="button" class="quiz-opt" aria-pressed="false" data-dot="var(--c-green)" data-name="אור ירוק" data-reason="אור ירוק 520nm עוזר למראה אחיד ורגוע."><i style="--dot:var(--c-green)"></i>מראה עייף</button>
@@ -294,14 +306,13 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2>שתי אפשרויות הזמנה</h2>
-        <p>מחיר השקה ₪249 במקום ₪299. משלוח חינם, אחריות 12 חודשים והחזרה תוך 14 יום.</p>
+        <p>משלוח חינם בשתיהן, אחריות 12 חודשים והחזרה תוך 14 יום.</p>
       </div>
       <div class="offers">
         <article class="offer reveal">
           <h3>Glow Mask בודד</h3>
           <div class="price-row" style="margin-top:0">
             <span class="price-now"><bdi class="num">₪249</bdi></span>
-            <span class="price-was"><bdi class="num">₪299</bdi></span>
           </div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>מסכה אחת, שבעה מצבי אור</li>
@@ -316,7 +327,6 @@
           <h3>זוג Glow Mask</h3>
           <div class="price-row" style="margin-top:0">
             <span class="price-now"><bdi class="num">₪429</bdi></span>
-            <span class="price-was"><bdi class="num">₪498</bdi></span>
           </div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>שתי מסכות במחיר מוזל</li>
@@ -349,7 +359,7 @@
         </details>
         <details>
           <summary>איזה צבע לבחור?</summary>
-          <div class="faq-body"><p>מתחילים באדום לשגרת אנטי אייג׳ינג, כחול לעור שמן, ירוק למראה אחיד, צהוב לעור רגיש. אפשר לשלב מצבים בין ימים.</p></div>
+          <div class="faq-body"><p>מתחילים באדום לשגרת טיפוח, כחול לעור שמן, ירוק למראה אחיד, צהוב לעור רגיש. אפשר לשלב מצבים בין ימים.</p></div>
         </details>
         <details>
           <summary>האם המסכה בטוחה לשימוש?</summary>
@@ -382,7 +392,7 @@
   <section class="cta-band">
     <div class="wrap">
       <h2>עשר דקות לעצמך. עכשיו.</h2>
-      <p>LUMORA Glow Mask, משלוח חינם, אחריות לשנה והחזרה תוך 14 יום. ₪249 במקום ₪299.</p>
+      <p>LUMORA Glow Mask, משלוח חינם, אחריות לשנה והחזרה תוך 14 יום. ₪249.</p>
       <a class="btn btn--primary" href="order.html">להזמין עכשיו</a>
     </div>
   </section>
@@ -413,6 +423,7 @@
       <div>
         <h3>מידע</h3>
         <ul>
+          <li><a href="about.html">אודות LUMORA</a></li>
           <li><a href="policy.html#terms">תקנון החנות</a></li>
           <li><a href="policy.html#shipping">משלוחים והחזרות</a></li>
           <li><a href="policy.html#privacy">מדיניות פרטיות</a></li>
@@ -438,7 +449,7 @@
   <a class="btn btn--primary btn--sm" href="order.html">להזמנה</a>
 </div>
 
-<script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/app.js?v=5"></script>
+<script src="assets/js/config.js?v=9"></script>
+<script src="assets/js/app.js?v=9"></script>
 </body>
 </html>
