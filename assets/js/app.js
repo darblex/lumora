@@ -38,6 +38,37 @@
     if (initial) selectMode(initial);
   }
 
+  /* ---------- product gallery ---------- */
+  var gmain = document.getElementById('gallery-main');
+  if (gmain) {
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        gmain.src = t.dataset.src;
+        gmain.alt = t.getAttribute('data-alt') || '';
+        thumbs.forEach(function (x) { x.setAttribute('aria-current', x === t ? 'true' : 'false'); });
+      });
+    });
+  }
+
+  /* ---------- color quiz ---------- */
+  var quizOpts = Array.prototype.slice.call(document.querySelectorAll('.quiz-opt'));
+  if (quizOpts.length) {
+    var qres = document.getElementById('quiz-result');
+    quizOpts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        quizOpts.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var dot = document.getElementById('qz-dot');
+        var nm = document.getElementById('qz-name');
+        var rs = document.getElementById('qz-reason');
+        if (dot) dot.style.setProperty('--dot', btn.dataset.dot);
+        if (nm) nm.textContent = btn.dataset.name;
+        if (rs) rs.textContent = btn.dataset.reason;
+        if (qres) qres.classList.add('show');
+      });
+    });
+  }
+
   /* ---------- footer contact (config driven) ---------- */
   document.querySelectorAll('[data-contact]').forEach(function (el) {
     var kind = el.getAttribute('data-contact');
@@ -77,6 +108,8 @@
     return checked ? checked.value : 'single';
   }
 
+  var sumSave = document.getElementById('sum-save');
+
   function renderSummary() {
     var plan = plans[currentPlanKey()] || plans.single;
     if (!plan) return;
@@ -84,6 +117,16 @@
     if (sumUnits) sumUnits.textContent = String(plan.units);
     if (sumShip) sumShip.textContent = C.shipping ? money(C.shipping) : (C.shippingLabel || '');
     if (sumTotal) sumTotal.textContent = money(plan.price + (C.shipping || 0));
+    if (sumSave) sumSave.textContent = plan.compare && plan.compare > plan.price ? money(plan.compare - plan.price) : '';
+  }
+
+  var deliveryNote = document.getElementById('delivery-note');
+  if (deliveryNote) {
+    var d = new Date();
+    var added = 0;
+    while (added < 5) { d.setDate(d.getDate() + 1); var wd = d.getDay(); if (wd !== 5 && wd !== 6) added++; }
+    var fmt = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long' });
+    deliveryNote.textContent = 'אספקה משוערת עד ' + fmt.format(d) + ', 3 עד 7 ימי עסקים.';
   }
 
   form.querySelectorAll('input[name="plan"]').forEach(function (r) {

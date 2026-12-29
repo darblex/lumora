@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17121E">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#order-main">דילוג לתוכן</a>
@@ -38,7 +38,7 @@
 <div class="page-head">
   <div class="wrap">
     <h1>השלמת הזמנה</h1>
-    <p>בוחרים אפשרות, ממלאים פרטי משלוח, ומאשרים. נחזור אליכם לאישור לפני החיוב.</p>
+    <p>בוחרים אפשרות, ממלאים פרטי משלוח, ומאשרים. נחזור אליכם לאישור לפני החיוב. כל השדות המסומנים חובה, והטופס לוקח פחות מדקה.</p>
   </div>
 </div>
 
@@ -123,9 +123,16 @@
       <div class="sum-row"><span>חבילה</span><span id="sum-plan">Glow Mask בודד</span></div>
       <div class="sum-row"><span>יחידות</span><span id="sum-units">1</span></div>
       <div class="sum-row"><span>משלוח</span><span id="sum-ship">משלוח חינם</span></div>
+      <div class="sum-row"><span>חיסכון</span><span id="sum-save">₪50</span></div>
       <div class="sum-row total"><span>לתשלום</span><span id="sum-total">₪249</span></div>
       <button class="btn btn--primary btn--block" type="submit" form="order-form">אישור הזמנה</button>
+      <p class="fine" id="delivery-note"></p>
       <p class="fine">אין חיוב באתר. נציג חוזר אליכם לאישור ההזמנה ולפרטי התשלום.</p>
+      <ul class="sum-trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>משלוח חינם עד הבית</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>אחריות 12 חודשים</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>החזרה תוך 14 יום</li>
+      </ul>
     </aside>
   </div>
 
@@ -136,6 +143,7 @@
     <p class="small" style="margin-top:18px">מספר הזמנה</p>
     <span class="order-id" id="done-id">LM-000000-0000</span>
     <p id="done-total" style="margin-top:14px;font-weight:600"></p>
+    <p style="margin-top:10px;font-size:15px">נציג יחזור אליכם בטלפון או בוואטסאפ לאישור הכתובת ופרטי התשלום. בינתיים אפשר להמשיך לגלוש בחנות.</p>
     <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a class="btn btn--primary" id="done-wa" href="#" hidden>שליחת פרטי ההזמנה בוואטסאפ</a>
       <a class="btn btn--dark" href="index.html">חזרה לחנות</a>
@@ -156,7 +164,7 @@
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
