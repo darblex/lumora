@@ -440,13 +440,13 @@ section[id]{scroll-margin-top:84px}
   /* colour explorer: chip rail above the orb */
   .colors-grid{gap:16px}
   .colors-grid > *{min-width:0}
-  .colors-grid .mode-list{order:1;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+  .colors-grid .mode-list{order:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:2px 0 4px}
   .colors-grid .mode-list li{flex:none}
-  .colors-grid .mode-btn{width:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;white-space:nowrap}
-  .colors-grid .mode-btn[aria-pressed="true"]{padding:9px 13px}
+  .colors-grid .mode-btn{width:auto;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;white-space:nowrap}
+  .colors-grid .mode-btn[aria-pressed="true"]{padding:7px 9px}
   .colors-grid .mode-btn > span > span{display:none}
-  .colors-grid .mode-btn strong{font-size:15.5px}
-  .colors-grid .mode-dot{width:18px;height:18px;margin-top:0}
+  .colors-grid .mode-btn strong{font-size:14px}
+  .colors-grid .mode-dot{width:13px;height:13px;margin-top:0}
   .orb-stage{order:2;min-height:270px}
   .orb{width:min(230px,58vw)}
   .orb-caption{margin-top:12px;font-size:14px;padding-inline:6px}
