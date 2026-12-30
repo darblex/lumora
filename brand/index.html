@@ -81,6 +81,17 @@
   footer.f a{color:var(--glow);text-decoration:none}
   @media (max-width:900px){.grid,.logos,.specs{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:520px){.wrap{padding-inline:18px}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  @media (max-width:640px){
+    .top .wrap{min-height:62px}
+    .lock{min-height:44px}
+    .back{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+    .logo-card a{display:inline-flex;align-items:center;min-height:44px}
+    .dl a{min-height:46px}
+    footer.f a{display:inline-flex;align-items:center;min-height:44px}
+    .spec code{font-size:12.5px}
+    .intro{padding:34px 0 40px}
+  }
 </style>
 </head>
 <body>
@@ -174,7 +185,7 @@
         <a href="svg/favicon.svg" download>הורדת SVG</a>
       </div>
       <div class="logo-card">
-        <svg viewBox="0 0 560 140" aria-label="LUMORA lockup">
+        <svg viewBox="0 0 560 140" direction="ltr" aria-label="LUMORA lockup">
           <defs><radialGradient id="g3" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFD2A6"/><stop offset="45%" stop-color="#F0A868"/><stop offset="100%" stop-color="#D94F35"/></radialGradient></defs>
           <circle cx="62" cy="72" r="25" fill="url(#g3)"/>
           <path d="M66.3 35.8 A37 37 0 0 1 98.9 74.6" fill="none" stroke="#F0A868" stroke-width="5.5" stroke-linecap="round"/>

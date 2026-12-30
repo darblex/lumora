@@ -66,7 +66,12 @@
       if (cap && label) cap.textContent = label.textContent;
     }
     buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () { selectMode(btn); });
+      btn.addEventListener('click', function () {
+        selectMode(btn);
+        if (btn.scrollIntoView) {
+          try { btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+        }
+      });
     });
     var initial = buttons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || buttons[0];
     if (initial) selectMode(initial);
@@ -76,13 +81,50 @@
   var gmain = document.getElementById('gallery-main');
   if (gmain) {
     var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+    function showThumb(t) {
+      if (!t) return;
+      gmain.src = t.dataset.src;
+      gmain.alt = t.getAttribute('data-alt') || '';
+      thumbs.forEach(function (x) { x.setAttribute('aria-current', x === t ? 'true' : 'false'); });
+    }
     thumbs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        gmain.src = t.dataset.src;
-        gmain.alt = t.getAttribute('data-alt') || '';
-        thumbs.forEach(function (x) { x.setAttribute('aria-current', x === t ? 'true' : 'false'); });
-      });
+      t.addEventListener('click', function () { showThumb(t); });
     });
+    /* swipe on the main image (mobile) */
+    var swipeBox = gmain.parentNode;
+    if (swipeBox && swipeBox.addEventListener) {
+      var sx = null, sy = null;
+      swipeBox.addEventListener('touchstart', function (e) {
+        var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+      }, { passive: true });
+      swipeBox.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        sx = null;
+        if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+        var cur = 0;
+        thumbs.forEach(function (x, i) { if (x.getAttribute('aria-current') === 'true') cur = i; });
+        var next = dx < 0 ? cur + 1 : cur - 1;
+        if (next < 0) next = thumbs.length - 1;
+        if (next >= thumbs.length) next = 0;
+        showThumb(thumbs[next]);
+      }, { passive: true });
+    }
+  }
+
+  /* ---------- mobile order bar: only after the hero CTA scrolls away ---------- */
+  var mbar = document.querySelector('.mobile-bar');
+  var heroCtas = document.querySelector('.hero-ctas');
+  if (mbar && heroCtas && 'IntersectionObserver' in window) {
+    var barIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var past = !e.isIntersecting && e.boundingClientRect.top < 0;
+        mbar.classList.toggle('show', past);
+      });
+    }, { threshold: 0 });
+    barIO.observe(heroCtas);
+  } else if (mbar) {
+    mbar.classList.add('show');
   }
 
   /* ---------- color quiz ---------- */
